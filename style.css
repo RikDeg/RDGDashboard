@@ -1,0 +1,95 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Occupa tutta l'altezza dello schermo */
+}
+
+/* Orologi compatti in alto */
+.header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.clock-card {
+    background: var(--card-bg);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    border-top: 3px solid var(--accent);
+}
+
+.clock-date {
+    font-size: 1.2rem;          /* Più piccola dell'orologio (che è 3rem) */
+    color: #ffffff !important;  /* Forza il bianco puro */
+    font-weight: 300;           /* Peso del carattere leggero (non grassetto) */
+    margin-top: 5px;
+    letter-spacing: 1px;
+    opacity: 0.9;               /* Opzionale: la rende appena meno "abbagliante" del tempo */
+}
+
+.clock-time {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #ffffff !important; /* Forza il bianco puro */
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); /* Leggero bagliore azzurro */
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent); /* Questo dovrebbe essere l'azzurro */
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Griglia dei 5 calendari */
+.calendars-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colonne uguali */
+    gap: 10px;
+    flex-grow: 1; /* Fa sì che i calendari occupino tutto lo spazio rimanente */
+}
+
+.cal-column {
+    background: var(--card-bg);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cal-column h3 {
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 8px 0;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+iframe {
+    width: 100%;
+    flex-grow: 1; /* L'iframe riempie tutta la colonna */
+    border: none;
+    /* Opzionale: scurire il calendario */
+    filter: invert(90%) hue-rotate(180deg) brightness(1.1);
+}
+
+/* Su schermi piccoli diventa a 1 o 2 colonne */
+@media (max-width: 1000px) {
+    .calendars-grid { grid-template-columns: repeat(2, 1fr); }
+}
